@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Calendar, TrendingUp, DollarSign, Users, CheckCircle, AlertCircle, Clock, BookOpen, GraduationCap, UserCheck, Globe, Plus, Edit2, Trash2, X, Save, BarChart3, Table, Presentation, ChevronLeft, ChevronRight, Zap, Shield, Target, LineChart as LineChartIcon, PieChart as PieChartIcon } from 'lucide-react';
+import { Calendar, TrendingUp, DollarSign, Users, CheckCircle, AlertCircle, Clock, BookOpen, GraduationCap, UserCheck, Globe, Plus, Edit2, Trash2, X, Save, BarChart3, Table, Presentation, ChevronLeft, ChevronRight, Target, LineChart as LineChartIcon, PieChart as PieChartIcon } from 'lucide-react';
 
 const TCADashboard = () => {
   // State Management
@@ -371,7 +371,7 @@ const TCADashboard = () => {
                 <h1 className="text-4xl font-bold text-slate-800 mb-4">{slide.title}</h1>
                 <p className="text-xl text-slate-600 mb-8">{slide.subtitle}</p>
                 <div className="grid grid-cols-2 gap-6">
-                  {slide.items.map((item, idx) => (
+                  {(slide as any).items && (slide as any).items.map((item: any, idx: number) => (
                     <div key={idx} className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-blue-100">
                       <item.icon className="w-12 h-12 text-blue-600 mb-3" />
                       <h3 className="text-xl font-bold text-slate-800 mb-2">{item.title}</h3>
@@ -385,13 +385,13 @@ const TCADashboard = () => {
             {slide.type === 'feature' && (
               <div>
                 <div className="text-center mb-8">
-                  <div className="text-6xl mb-4">{slide.image}</div>
+                  <div className="text-6xl mb-4">{(slide as any).image}</div>
                   <h1 className="text-4xl font-bold text-slate-800 mb-3">{slide.title}</h1>
                   <p className="text-xl text-slate-600 mb-2">{slide.subtitle}</p>
-                  <p className="text-slate-500 max-w-2xl mx-auto">{slide.description}</p>
+                  <p className="text-slate-500 max-w-2xl mx-auto">{(slide as any).description}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  {slide.features.map((feature, idx) => (
+                  {(slide as any).features && (slide as any).features.map((feature: any, idx: number) => (
                     <div key={idx} className="bg-slate-50 p-4 rounded-lg border-l-4 border-blue-500">
                       <div className="flex items-start gap-3">
                         <feature.icon className="w-8 h-8 text-blue-600 flex-shrink-0" />

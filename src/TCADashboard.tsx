@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { BarChart, Bar, LineChart, Line, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { Calendar, TrendingUp, DollarSign, Users, CheckCircle, AlertCircle, Clock, BookOpen, GraduationCap, UserCheck, Globe, Plus, Edit2, Trash2, X, Save, BarChart3, Table } from 'lucide-react';
+import { Calendar, TrendingUp, DollarSign, Users, CheckCircle, AlertCircle, Clock, BookOpen, GraduationCap, UserCheck, Globe, Plus, Edit2, Trash2, X, Save, BarChart3, Table, Presentation, ChevronLeft, ChevronRight, Zap, Shield, Target, LineChart as LineChartIcon, PieChart as PieChartIcon } from 'lucide-react';
 
 const TCADashboard = () => {
   // State Management
@@ -66,6 +66,8 @@ const TCADashboard = () => {
   const [formData, setFormData] = useState<any>({});
   const [activeSection, setActiveSection] = useState('overview');
   const [selectedWeek, setSelectedWeek] = useState('all');
+  const [showPresentation, setShowPresentation] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   // Metrics Calculations
   const weeklyMetrics = useMemo(() => {
@@ -318,6 +320,122 @@ const TCADashboard = () => {
 
   const COLORS = ['#4285F4', '#34A853', '#FBBC04', '#EA4335', '#9C27B0', '#00BCD4', '#FF5722', '#607D8B'];
 
+  // Presentation Slides
+  const presentationSlides = [
+    { id: 0, type: 'title', title: 'Tunisian Careers Academy', subtitle: 'Comprehensive Management Dashboard', tagline: 'Excellence in German Language Education', color: 'from-blue-600 to-indigo-700' },
+    { id: 1, type: 'overview', title: 'Dashboard Overview', subtitle: 'All-in-One Academy Management Solution', items: [{ icon: BarChart3, title: 'Dual View System', desc: 'Toggle between Analytics & Management views' }, { icon: Users, title: 'Complete Student Tracking', desc: 'Monitor enrollment, payments, and progress' }, { icon: Calendar, title: 'Course Planning', desc: 'Manage academic activities and schedules' }, { icon: DollarSign, title: 'Financial Control', desc: 'Track income, expenses, and profitability' }] },
+    { id: 2, type: 'feature', title: 'Analytics View', subtitle: 'Data-Driven Insights at Your Fingertips', description: 'Transform your data into actionable insights with comprehensive visualizations and real-time metrics.', features: [{ icon: LineChartIcon, text: 'Interactive Charts & Graphs', detail: 'Bar charts, line graphs, and pie charts for all key metrics' }, { icon: TrendingUp, text: 'Performance Tracking', detail: 'Monitor completion rates, payment trends, and growth patterns' }, { icon: Target, text: 'Key Performance Indicators', detail: 'Real-time KPIs for students, professors, groups, and finances' }, { icon: PieChartIcon, text: 'Distribution Analysis', detail: 'Visualize data across categories, levels, and time periods' }], image: '📊' },
+    { id: 3, type: 'feature', title: 'Management View', subtitle: 'Complete CRUD Operations for All Entities', description: 'Manage every aspect of your academy with intuitive interfaces and full control over your data.', features: [{ icon: Users, text: 'Student Management', detail: 'Add, edit, and track student information and payments' }, { icon: UserCheck, text: 'Professor Administration', detail: 'Manage professor profiles, workloads, and assignments' }, { icon: BookOpen, text: 'Group Organization', detail: 'Create and monitor learning groups with capacity tracking' }, { icon: Calendar, text: 'Task Planning', detail: 'Schedule and track academic activities and milestones' }], image: '📋' },
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % presentationSlides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + presentationSlides.length) % presentationSlides.length);
+  };
+
+  // Presentation Modal Component
+  const PresentationModal = () => {
+    if (!showPresentation) return null;
+
+    const slide = presentationSlides[currentSlide];
+
+    return (
+      <div className="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 p-4">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto">
+          {/* Close Button */}
+          <div className="sticky top-0 flex justify-end p-4 bg-slate-50 border-b">
+            <button onClick={() => setShowPresentation(false)} className="text-slate-600 hover:bg-slate-200 rounded-lg p-2">
+              <X className="w-6 h-6" />
+            </button>
+          </div>
+
+          {/* Slide Content */}
+          <div className="p-12" style={{ minHeight: '500px' }}>
+            {slide.type === 'title' && (
+              <div className={`h-full bg-gradient-to-br ${slide.color} text-white p-16 rounded-lg flex flex-col items-center justify-center text-center`}>
+                <GraduationCap className="w-32 h-32 mb-8 opacity-90" />
+                <h1 className="text-5xl font-bold mb-6">{slide.title}</h1>
+                <h2 className="text-2xl font-light mb-4 opacity-90">{slide.subtitle}</h2>
+                <p className="text-lg opacity-80 flex items-center gap-2">
+                  <Globe className="w-6 h-6" />
+                  {slide.tagline}
+                </p>
+              </div>
+            )}
+
+            {slide.type === 'overview' && (
+              <div>
+                <h1 className="text-4xl font-bold text-slate-800 mb-4">{slide.title}</h1>
+                <p className="text-xl text-slate-600 mb-8">{slide.subtitle}</p>
+                <div className="grid grid-cols-2 gap-6">
+                  {slide.items.map((item, idx) => (
+                    <div key={idx} className="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border-2 border-blue-100">
+                      <item.icon className="w-12 h-12 text-blue-600 mb-3" />
+                      <h3 className="text-xl font-bold text-slate-800 mb-2">{item.title}</h3>
+                      <p className="text-slate-600">{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {slide.type === 'feature' && (
+              <div>
+                <div className="text-center mb-8">
+                  <div className="text-6xl mb-4">{slide.image}</div>
+                  <h1 className="text-4xl font-bold text-slate-800 mb-3">{slide.title}</h1>
+                  <p className="text-xl text-slate-600 mb-2">{slide.subtitle}</p>
+                  <p className="text-slate-500 max-w-2xl mx-auto">{slide.description}</p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  {slide.features.map((feature, idx) => (
+                    <div key={idx} className="bg-slate-50 p-4 rounded-lg border-l-4 border-blue-500">
+                      <div className="flex items-start gap-3">
+                        <feature.icon className="w-8 h-8 text-blue-600 flex-shrink-0" />
+                        <div>
+                          <h3 className="font-bold text-slate-800 mb-1">{feature.text}</h3>
+                          <p className="text-sm text-slate-600">{feature.detail}</p>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Navigation */}
+          <div className="flex items-center justify-between p-4 bg-slate-50 border-t">
+            <button
+              onClick={prevSlide}
+              className="px-4 py-2 bg-slate-300 text-slate-800 rounded-lg font-semibold flex items-center gap-2 hover:bg-slate-400 transition"
+              disabled={currentSlide === 0}
+            >
+              <ChevronLeft className="w-5 h-5" />
+              Previous
+            </button>
+
+            <div className="text-sm text-slate-600">
+              Slide {currentSlide + 1} of {presentationSlides.length}
+            </div>
+
+            <button
+              onClick={nextSlide}
+              className="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-700 transition"
+              disabled={currentSlide === presentationSlides.length - 1}
+            >
+              Next
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   // Modal Component
   const Modal = () => {
     if (!showModal) return null;
@@ -509,6 +627,7 @@ const TCADashboard = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-slate-100 p-6">
       <Modal />
+      <PresentationModal />
       
       {/* Header */}
       <div className="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl shadow-2xl p-8 mb-6 text-white">
@@ -528,6 +647,13 @@ const TCADashboard = () => {
             >
               {activeSection === 'overview' ? <BarChart3 className="w-5 h-5" /> : <Table className="w-5 h-5" />}
               {activeSection === 'overview' ? 'Analytics View' : 'Management View'}
+            </button>
+            <button 
+              onClick={() => { setShowPresentation(true); setCurrentSlide(0); }}
+              className="px-6 py-3 bg-white text-indigo-600 rounded-lg font-semibold flex items-center gap-2 shadow-lg hover:bg-indigo-50 transition"
+            >
+              <Presentation className="w-5 h-5" />
+              Presentation
             </button>
             <select 
               className="px-4 py-2 bg-white text-slate-800 border-0 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300 shadow-lg"
